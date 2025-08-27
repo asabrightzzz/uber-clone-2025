@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uber</title>
+    <link
+      rel="icon"
+      type="image-png"
+      href="images/wizarding-world-portrait.png"
+    />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <button onclick="topFunction()" id="myBtn" title="Go to top" class="rounded-circle"><i class="fa-solid fa-arrow-up"></i></button>
+    
+    <header>
+      <div class="navbar bg-black py-3">
+        <div class="kiri">
+          <a
+            href="index.html"
+            id="uber"
+            class="text-start fs-4 text-decoration-none text-light me-4"
+            >Uber</a
+          >
+          <ul class="main-menu">
+            <li>
+              <a href="" class="text-decoration-none text-light fw-semibold"
+                >Ride</a
+              >
+            </li>
+            <li>
+              <a href="" class="text-decoration-none text-light fw-semibold"
+                >Drive</a
+              >
+            </li>
+            <li>
+              <a href="" class="text-decoration-none text-light fw-semibold"
+                >Business</a
+              >
+            </li>
+            <li>
+              <a href="" class="text-decoration-none text-light fw-semibold"
+                >Uber Eats</a
+              >
+            </li>
+            <li class="has-dropdown">
+              <a href="#" class="text-decoration-none text-light fw-semibold"
+                >About
+                <i
+                  class="fa-solid fa-chevron-down text-decoration-none text-light fw-bold"
+                ></i
+              ></a>
+              <ul class="dropdown-menu">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Our offerings</a></li>
+                <li><a href="#">How Uber works</a></li>
+                <li><a href="#">Sustainability</a></li>
+                <li class="has-dropdown">
+                  <a href="#"
+                    >Explore
+                    <i
+                      class="fa-solid fa-chevron-right text-decoration-none text-black fw-semibold"
+                    ></i
+                  ></a>
+                  <ul class="sub-menu">
+                    <li class="has-dropdown">
+                      <a href="#"
+                        >Cities
+                        <i
+                          class="fa-solid fa-chevron-right text-decoration-none text-black fw-semibold"
+                        ></i
+                      ></a>
+                      <ul class="sub-sub-menu">
+                        <li><a href="#">Getting around New York City</a></li>
+                        <li><a href="#">Getting around Chicago</a></li>
+                        <li><a href="#">Getting around Los Angeles</a></li>
+                        <li><a href="#">Getting around Houston</a></li>
+                        <li><a href="#">Getting around Philadelphia</a></li>
+                        <li><a href="#">Getting around Boston</a></li>
+                        <li><a href="#">Getting around Las Vegas</a></li>
+                        <li><a href="#">Getting around San Francisco</a></li>
+                        <li><a href="#">Getting around Miami</a></li>
+                        <li><a href="#">Getting around Washington</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#">Newsroom</a></li>
+                <li><a href="#">Investor relations</a></li>
+                <li><a href="#">Autonomous</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Careers</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="kanan">
+          <a href="" class="hoverkanan text-decoration-none text-light fw-semibold"
+            >Help</a
+          >
+          <a href="" class="hoverkanan text-light fw-semibold text-decoration-none"
+            >Log in</a
+          >
+          <button type="button" class="btn btn-light rounded-4 p-1 ms-2">
+            <a href="" class="text-decoration-none text-black fw-semibold px-2"
+              >Sign up</a
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <div class="container main-section">
+      <div class="row">
+        <div class="col-md-6">
+          <a href="#" class="text-black" id="openModalBtn"
+            ><i class="fa-solid fa-location-dot text-black"></i
+            ><span class="text-black fw-bold text-decoration-none">, ID</span>
+            Change city</a
+          >
+          
+    <div class="full-screen-modal" id="locationModal">
+        <div class="container modal-content-container">
+            <span class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></span>
+            <div class="row g-0">
+                <div class="col-12 text-md-start">
+                    <h2 class="fw-bold mb-4">Change your location</h2>
+                </div>
+                <div class="col-12">
+                    <div class="search-box mb-3">
+                      <i class="fa-solid fa-magnifying-glass" width="16" height="16"></i>
+                        <input type="text" class="form-control" placeholder="Enter a city" aria-label="Enter a city">
+                    </div>
+                    <p class="text-muted fw-semibold">You're seeing information for Indonesia. To see local features and services for another location, enter a city in the search box above.</p>
+                    <button class="btn btn-dark fw-semibold py-2 px-3">Show more</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+          <h1 class="fw-bold my-4" style="font-size: 53px">
+            Go anywhere with <br />Uber
+          </h1>
+          <form>
+            <div class="entry">
+              <input type="text" required class="mt-3 rounded-2 py-2" />
+              <div class="labelline">Pickup location</div>
+              <i class="fa-solid fa-paper-plane plane-icon" id="planeIcon"></i>
+              <span class="popup-text" id="myPopup">
+                Get exact location <i class="fa-solid fa-xmark close-btn2"></i>
+              </span>
+              <div class="dropdown-list">No result</div>
+            </div>
+            <div class="entry2">
+              <input type="text" required class="mt-3 rounded-2 py-2" />
+              <div class="labelline text-secondary">Dropoff location</div>
+              <div class="dropdown-list">No result</div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-item">
+                <label for="date-input">Date</label>
+                <input type="date" id="date-input" />
+              </div>
+              <div class="input-item">
+                <label for="time-input">Time</label>
+                <input type="time" id="time-input" />
+              </div>
+        
+            </form>
+            </div>
+              <button class="btn-primary rounded-2 btn btn-dark py-2 px-4 fw-bold">See prices</button>
+              <a href="#" class="link-secondary"
+                >Log in to see your recent activity</a
+              >
+            </div>
+
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <img
+            src="images/uber 1.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="580px"
+          />
+        </div>
+      </div>
+
+      <h2 class="mt-5 fw-bold">Suggestions</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="suggestions-card d-flex align-items-center">
+            <div>
+              <p class="fw-bold mb-1">Ride</p>
+              <small class="text-muted"
+                >Go anywhere with Uber. Request a ride, hop in, and go.</small
+              >
+            </div>
+            <div class="col-md-4">
+              <img
+                src="images/mobil.png"
+                alt="UberX car icon"
+                class="ms-auto"
+                style="width: 130px"
+              />
+            </div>
+            <div class="row justify-content-start">
+            <div class="col align-self-start">
+               <button type="button" class="cardtombol fw-bold rounded-5 p-2 btn btn-light">Details</button>
+            </div>
+              </div>
+          </div>
+        </div>
+
+         <div class="container main-section">
+      <div class="row">
+        <div class="col-md-6">
+      <h2 class="fw-bold my-4">Log in to see your account <br> details</h2>
+          <p class="m-0">
+           View past trips, tailored suggestions, support resources, <br>and more.</p>
+          </p>
+          <form>
+            <div class="input-group m-3">
+            </div>
+            <button class="btn-primary rounded-2 btn btn-dark py-2 px-4 fw-bold">Log in to your account</button>
+              <a href="#" class="link-secondary"
+                >Create an Account</a
+              >
+            </div>
+            </form>
+
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <img
+            src="images/baru nih.svg"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="545px"
+          />
+        </div>
+      </div>
+
+       <div class="container main-section my-5">
+      <div class="row">
+        <div class="col-md-6">
+                <img
+            src="images/uber 3.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="545px"
+          />
+
+            </div>
+        
+        <div class="col-md-6 align-items-center justify-content-center">
+         <h2 class="fw-bold my-4">Drive when you want, make <br>what you need</h2>
+          <p class="m-0">
+           Make money on your schedule with deliveries or rides—or <br>both. You can use your own car or choose a rental <br>through Uber.</p>
+          </p>
+          <form>
+            <div class="input-group m-3">
+            </div>
+            <button class="btn-primary rounded-2 btn btn-dark py-2 px-4 fw-bold">Get started</button>
+              <a href="#" class="link-secondary"
+                >Already have an account? Sign in</a>
+        </div>
+      </div>
+
+        <div class="container main-section">
+      <div class="row">
+        <div class="col-md-6">
+      <h2 class="fw-bold my-4">The Uber you know, <br>reimagined for business</h2>
+          <p class="m-0">
+          Uber for Business is a platform for managing global rides <br> and meals, and local deliveries, for companies of any size.</p>
+          </p>
+          <form>
+            <div class="input-group m-3">
+            </div>
+            <button class="btn-primary rounded-2 btn btn-dark py-2 px-4 fw-bold">Get Started</button>
+              <a href="#" class="link-secondary"
+                >Check out our solutions</a
+              >
+            </div>
+            </form>
+
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <img
+            src="images/uber 4.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="545px"
+          />
+        </div>
+      </div>
+
+       <div class="container main-section my-5">
+      <div class="row">
+        <div class="col-md-6">
+                <img
+            src="images/uber baru.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="545px"
+          />
+
+            </div>
+        
+        <div class="col-md-6 align-items-center justify-content-center">
+         <h2 class="fw-bold my-4">Safety, simplified</h2>
+          <p class="m-0">
+          Turn on and schedule your safety preferences, all in the Uber app.</p>
+          </p>
+          <form>
+            <div class="input-group m-3">
+            </div>
+            <button class="btn-primary rounded-2 btn btn-dark py-2 px-4 fw-bold">Learn more</button>
+        </div>
+      </div>
+
+      <!-- <div class="container ">
+         <div class="container main-section">
+      <div class="row">
+        <div class="col-md-6">
+          <h2 class="fw-bold">It’s easier in the apps</h2>
+          <div class="card ">
+           <img
+            src="images/qr kiri.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="170px"
+          />
+          </div>
+            </div>
+
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <div class="card">
+             <img
+            src="images/qr kanan.webp"
+            class="img-fluid"
+            alt="Uber ride illustration"
+            width="170px"
+          />
+          </div>
+        </div>
+      </div>
+      </div> -->
+
+<section class="download-section py-5">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col-12">
+        <h2 class="mb-0">It's easier in the apps</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4 d-flex justify-content-center mb-4">
+        <div class="qr-card p-4 d-flex align-items-center">
+          <img src="qr-uber.png" alt="QR Code Uber App" class="qr-code me-3">
+          <div class="text-start">
+            <h5 class="mb-0">Download the Uber app</h5>
+            <small class="text-muted">Scan to download</small>
+          </div>
+          <a href="#" class="ms-auto arrow-icon">→</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 d-flex justify-content-center mb-4">
+        <div class="qr-card p-4 d-flex align-items-center">
+          <img src="qr-driver.png" alt="QR Code Driver App" class="qr-code me-3">
+          <div class="text-start">
+            <h5 class="mb-0">Download the Driver app</h5>
+            <small class="text-muted">Scan to download</small>
+          </div>
+          <a href="#" class="ms-auto arrow-icon">→</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<footer class="bottom bg-black">
+  <div class="row">
+    <div class="col-12">
+      <h1>anjay</h1>
+    </div>
+  </div>
+</footer>
+      <!-- <footer class="bottom bg-black">
+          <div class="container main-section">
+      <div class="row">
+        <div class="col-md-12">
+        </div>
+        <a href="" class="fs-4 text-light text-decoration-none mb-4">Uber</a>
+
+        <div class="col-md-12 align-items-center justify-content-center mb-5">
+        <a href="" class="text-light text-decoration-none ">Visit Help Center</a>
+      </div>
+      <div class="row">
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none fw-bold">Company</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none fw-bold">Products</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none fw-bold">Global citizenship</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none fw-bold">Travel</a>
+       </div>
+      </div>
+      <div class="row pt-3">
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">About us</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Ride</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Safety</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Reserve</a>
+       </div>
+      </div>
+      <div class="row pt-2">
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Our offerings</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Drive</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Sustainability</a>
+       </div>
+        <div class="col-md-3 align-items-center justify-content-center">
+         <a href="" class="text-light text-decoration-none">Airports</a>
+       </div>
+      </div>
+      <div class="row pt-2">
+
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Newsroom</a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Deliver</a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Cities</a>
+      </div>
+    </div>
+    
+    <div class="row pt-2">
+     <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Investors</a>
+      </div>
+     <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Eat</a>
+      </div>
+     <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+     <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+    </div>
+    <div class="row pt-2">
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Blog</a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Uber for business</a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+    </div>
+
+    <div class="row pt-2">
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Careers</a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Uber freight</a>
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+    </div>
+
+    <div class="row pt-2">
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none"></a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Gift card</a>
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+    </div>
+
+    <div class="row pt-2">
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none"></a>
+      </div>
+       <div class="col-md-3 align-items-center justify-content-center">
+        <a href="" class="text-light text-decoration-none">Uber Health</a>
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+         <div class="col-md-3 align-items-center justify-content-center">
+      </div>
+    </div>
+    </div>
+      </footer> -->
+
+  
+<script>
+let mybutton = document.getElementById("myBtn");
+
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+}
+
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+</script>
+
+    <script src="assets/js/bootstrap.bundle.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const planeIcon = document.getElementById("planeIcon");
+        const myPopup = document.getElementById("myPopup");
+        const closeBtn = myPopup.querySelector(".close-btn2");
+
+        planeIcon.addEventListener("click", () => {
+          myPopup.classList.toggle("show");
+        });
+
+        closeBtn.addEventListener("click", () => {
+          myPopup.classList.remove("show");
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const dateInput = document.getElementById("date-input");
+        const timeInput = document.getElementById("time-input");
+
+        const today = new Date();
+        const formattedDate = today.toISOString().split("T")[0];
+        dateInput.value = formattedDate;
+
+        const formattedTime = today.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        timeInput.value = formattedTime;
+      });
+    </script>
+
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const openModalBtn = document.getElementById('openModalBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const locationModal = document.getElementById('locationModal');
+
+            function openModal() {
+                locationModal.classList.add('active');
+            }
+
+            function closeModal() {
+                locationModal.classList.remove('active');
+            }
+
+            if (openModalBtn) {
+                openModalBtn.addEventListener('click', openModal);
+            }
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeModal);
+            }
+
+            locationModal.addEventListener('click', function(e) {
+                if (e.target === locationModal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+  </body>
+</html>
